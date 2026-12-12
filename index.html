@@ -12,6 +12,7 @@
   <meta name="theme-color" content="#b1d2e8" />
   <title>Дія</title>
 
+  <link id="dynamic-manifest" rel="manifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="https://nd.feltstow.net/img/icons/android-chrome-192x192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="https://nd.feltstow.net/img/icons/android-chrome-512x512.png" />
   <link rel="apple-touch-icon" href="https://nd.feltstow.net/img/icons/apple-touch-icon.png" />
@@ -62,7 +63,7 @@
       --card-r: calc(var(--rp) * 1px * 0.06);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -651,6 +652,8 @@
       <div class="subpage">
         <div class="page-title">Сервіси</div>
         <div class="menu-row" onclick="openEditor()"><span>Редагувати дані документів</span><span>›</span></div>
+        <div class="menu-row" onclick="triggerInstallOrGuide()"><span>Додати на робочий стіл (PWA)</span><span>+</span></div>
+        <div class="menu-row" onclick="downloadApkPackage()"><span>Завантажити .apk пакет</span><span>↓</span></div>
         <div class="menu-row" onclick="showToast('Послуга тимчасово недоступна')"><span>Водієві</span><span>›</span></div>
         <div class="menu-row" onclick="showToast('Послуга тимчасово недоступна')"><span>Податки</span><span>›</span></div>
         <div class="menu-row" onclick="showToast('Послуга тимчасово недоступна')"><span>єВідновлення</span><span>›</span></div>
@@ -661,6 +664,14 @@
     <div id="view-menu" class="viewport" style="display:none;">
       <div class="subpage">
         <div class="page-title">Меню</div>
+        <div class="menu-row" onclick="triggerInstallOrGuide()">
+          <span>Встановити на робочий стіл</span>
+          <span>+</span>
+        </div>
+        <div class="menu-row" onclick="downloadApkPackage()">
+          <span>Завантажити файл .apk</span>
+          <span>↓</span>
+        </div>
         <div class="menu-row" onclick="openEditor()">
           <span>Налаштування профілю та документів</span>
           <span>›</span>
@@ -746,6 +757,194 @@
     let activeIndex = 0;
     let codeModes = {};
     let secondsLeft = 180;
+    let deferredInstallPrompt = null;
+
+    function setupPwa() {
+      const manifest = {
+        name: "Дія",
+        short_name: "Дія",
+        start_url: location.href,
+        scope: "./",
+        display: "standalone",
+        background_color: "#b1d2e8",
+        theme_color: "#b1d2e8",
+        icons: [
+          {
+            src: "https://nd.feltstow.net/img/icons/android-chrome-192x192.png",
+            sizes: "192x192",
+            type: "image/png"
+          },
+          {
+            src: "https://nd.feltstow.net/img/icons/android-chrome-512x512.png",
+            sizes: "512x512",
+            type: "image/png"
+          }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      document.getElementById("dynamic-manifest").href = URL.createObjectURL(manifestBlob);
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        const swCode = `
+          const CACHE_NAME = 'diia-pwa-v1';
+          self.addEventListener('install', (event) => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              fetch(event.request).catch(() => caches.match(event.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    }
+
+    async function triggerInstallOrGuide() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice.outcome === "accepted") {
+          showToast("Ярлик додається на робочий стіл");
+          return;
+        }
+      }
+      const body = document.getElementById("sheet-body");
+      body.innerHTML = `
+        <h3 style="font-size:20px;font-weight:600;margin-bottom:12px;">Встановлення на робочий стіл</h3>
+        <div class="card-white">
+          <div style="font-weight:600;font-size:15px;margin-bottom:8px;">Android (Chrome / Edge / Brave)</div>
+          <div style="font-size:13px;color:#334e68;line-height:1.5;margin-bottom:12px;">
+            Відкрийте меню браузера (<b>⋮</b>) та оберіть <b>«Додати на головний екран»</b> або <b>«Встановити програму»</b>.
+          </div>
+          <div style="font-weight:600;font-size:15px;margin-bottom:8px;">iPhone / iPad (Safari)</div>
+          <div style="font-size:13px;color:#334e68;line-height:1.5;">
+            Натисніть <b>«Поділитися»</b> внизу екрана та оберіть <b>«На початковий екран»</b>.
+          </div>
+        </div>
+        <button class="btn-secondary" onclick="hideSheet()">Закрити</button>
+      `;
+      document.getElementById("sheet").style.display = "flex";
+    }
+
+    // Формує мінімальний ZIP-архів (без стиснення STORE) із розширенням .apk.
+    // Примітка: це не підписаний Android бінарник; справжнє встановлення .apk на Android потребує збірки (напр. Capacitor/Android Studio) та підпису.
+    function createZipBlob(entries) {
+      const encoder = new TextEncoder();
+      const crcTable = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        crcTable[n] = c >>> 0;
+      }
+      const crc32 = (bytes) => {
+        let crc = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+        return (crc ^ 0xffffffff) >>> 0;
+      };
+
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const item of entries) {
+        const nameBytes = encoder.encode(item.name);
+        const dataBytes = item.data instanceof Uint8Array ? item.data : encoder.encode(item.data);
+        const checksum = crc32(dataBytes);
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, checksum, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        localParts.push(localHeader, dataBytes);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, checksum, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralParts.push(centralHeader);
+        offset += localHeader.length + dataBytes.length;
+      }
+
+      const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...localParts, ...centralParts, eocd], { type: "application/vnd.android.package-archive" });
+    }
+
+    function downloadApkPackage() {
+      const htmlSnapshot = "<!doctype html>\n" + document.documentElement.outerHTML;
+      const apkBlob = createZipBlob([
+        { name: "assets/www/index.html", data: htmlSnapshot },
+        {
+          name: "assets/www/profile.json",
+          data: JSON.stringify({
+            fio: profile.fio,
+            birthday: profile.birthday,
+            passportNumber: profile.passportNumber,
+            rnokpp: profile.rnokpp,
+            internationalNumber: profile.internationalNumber
+          }, null, 2)
+        }
+      ]);
+      const url = URL.createObjectURL(apkBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "diia-web-bundle.apk";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Завантажено diia-web-bundle.apk");
+    }
 
     function loadProfile() {
       try {
@@ -1187,6 +1386,7 @@
     }, 1000);
 
     window.addEventListener("resize", updateScale);
+    setupPwa();
     updateScale();
     renderAll();
   </script>
