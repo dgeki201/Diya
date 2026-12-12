@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Дія" />
+  <meta name="application-name" content="Дія" />
+  <meta name="theme-color" content="#bce8e6" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" />
+  <link id="faviconLink" rel="icon" type="image/png" />
+  <link id="manifestLink" rel="manifest" />
+  <title>Дія</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(165deg, #c6ece9 0%, #bce6e3 45%, #b2e2df 100%);
+      color: #111111;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: env(safe-area-inset-top, 16px);
+    }
+
+    /* Фоновый силуэт верхней стопки */
+    .bg-stack {
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 16px) + 52px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 68px);
+      max-width: 340px;
+      height: 460px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Карусель карточек */
+    .carousel-wrap {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 0 34px;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .card {
+      flex: 0 0 calc(100vw - 68px);
+      max-width: 340px;
+      height: 455px;
+      scroll-snap-align: center;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(235, 249, 247, 0.78) 0%, rgba(226, 246, 244, 0.72) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 12px 32px rgba(24, 78, 76, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-top {
+      padding: 24px 22px 14px 22px;
+    }
+
+    .card-title {
+      font-size: 27px;
+      font-weight: 500;
+      letter-spacing: -0.4px;
+      color: #111111;
+      margin-bottom: 18px;
+      line-height: 1.15;
+    }
+
+    .doc-main {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .photo-box {
+      width: 118px;
+      height: 158px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #d3e5e4;
+      flex-shrink: 0;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .doc-fields {
+      display: flex;
+      flex-direction: column;
+      padding-top: 2px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: #1b1b1b;
+    }
+
+    .field-value {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #111111;
+      margin-top: 2px;
+      margin-bottom: 14px;
+    }
+
+    /* Бегущая строка */
+    .marquee-bar {
+      width: 100%;
+      height: 24px;
+      background: linear-gradient(90deg, #b8ea92 0%, #a5e584 50%, #b8ea92 100%);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: marqueeAnim 16s linear infinite;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: #111111;
+      letter-spacing: -0.1px;
+    }
+
+    .marquee-track span {
+      padding-right: 28px;
+    }
+
+    @keyframes marqueeAnim {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Нижняя часть карточки с ФИО */
+    .card-bottom {
+      padding: 16px 22px 24px 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .full-name {
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.22;
+      text-transform: uppercase;
+      color: #111111;
+      letter-spacing: -0.2px;
+    }
+
+    .dots-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #0c0c0c;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .dots-btn span {
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: block;
+    }
+
+    /* Вспомогательные карточки в карусели */
+    .card-rnokpp .rnokpp-big {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin: 18px 0 10px 0;
+    }
+
+    .card-rnokpp .rnokpp-sub {
+      font-size: 13.5px;
+      color: #222;
+      line-height: 1.4;
+    }
+
+    .card-add {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 28px;
+      background: rgba(235, 249, 247, 0.55);
+    }
+
+    .add-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #111;
+      color: #fff;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-weight: 300;
+    }
+
+    /* Точки пагинации */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .dot.active {
+      background: #ffffff;
+      transform: scale(1.15);
+    }
+
+    /* Нижний таббар */
+    .tabbar {
+      position: relative;
+      z-index: 2;
+      background: #000000;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 10px 4px calc(env(safe-area-inset-bottom, 8px) + 8px) 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 400;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .tab-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .badge-dot {
+      position: absolute;
+      top: -1px;
+      right: -2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e53935;
+    }
+
+    /* Секретное меню настроек */
+    .secret-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .secret-modal.open {
+      display: flex;
+    }
+
+    .secret-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #141414;
+      color: #f2f2f2;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 20px calc(env(safe-area-inset-bottom, 16px) + 20px) 20px;
+      user-select: text;
+    }
+
+    .secret-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .secret-header h3 {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: #262626;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: #9e9e9e;
+      margin-bottom: 4px;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: #222222;
+      border: 1px solid #333333;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: #a5e584;
+    }
+
+    .secret-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-save {
+      flex: 1;
+      background: #a5e584;
+      color: #111111;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      background: #262626;
+      color: #cccccc;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="bg-stack"></div>
+
+    <div class="carousel-wrap">
+      <div class="carousel" id="carousel">
+        <!-- Карточка 1: єДокумент -->
+        <div class="card" id="mainCard">
+          <div class="card-top">
+            <div class="card-title" id="secretTrigger">єДокумент</div>
+            <div class="doc-main">
+              <div class="photo-box">
+                <img id="docPhoto" alt="Фото" />
+              </div>
+              <div class="doc-fields">
+                <div class="field-label">Дата<br>народження:</div>
+                <div class="field-value" id="docDob">24.06.2010</div>
+                <div class="field-label">РНОКПП:</div>
+                <div class="field-value" id="docRnokpp">4035819247</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="marquee-bar">
+            <div class="marquee-track" id="marqueeTrack">
+              <span id="marqueeText1">діє під час воєнного стану. Ой у лузі червона калина...</span>
+              <span id="marqueeText2">діє під час воєнного стану. Ой у лузі червона калина...</span>
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="full-name" id="docFullName">
+              ПРІЗВИЩЕ<br>
+              ДАНИЛО<br>
+              ПО БАТЬКОВІ
+            </div>
+            <button class="dots-btn" aria-label="Меню документа">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Карточка 2: Картка платника податків -->
+        <div class="card card-rnokpp">
+          <div class="card-top">
+            <div class="card-title">Картка платника податків</div>
+            <div class="rnokpp-sub">РНОКПП (ІПН)</div>
+            <div class="rnokpp-big" id="card2Rnokpp">4035819247</div>
+            <div class="rnokpp-sub" id="card2Name">ПРІЗВИЩЕ ДАНИЛО ПО БАТЬКОВІ</div>
+          </div>
+          <div class="marquee-bar">
+            <div class="marquee-track">
+              <span>Перевірено Державною податковою службою України •</span>
+              <span>Перевірено Державною податковою службою України •</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="field-label">Дата народження: <strong id="card2Dob">24.06.2010</strong></div>
+            <button class="dots-btn" aria-label="Меню">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Карточка 3: Свідоцтво про народження -->
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">Свідоцтво про народження</div>
+            <div class="field-label">Серія та номер:</div>
+            <div class="field-value">І-КИ № 482910</div>
+            <div class="field-label">Дата народження:</div>
+            <div class="field-value" id="card3Dob">24.06.2010</div>
+          </div>
+          <div class="card-bottom">
+            <div class="full-name" id="card3Name">
+              ПРІЗВИЩЕ<br>
+              ДАНИЛО<br>
+              ПО БАТЬКОВІ
+            </div>
+            <button class="dots-btn" aria-label="Меню">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Карточка 4: Додати документ -->
+        <div class="card card-add">
+          <div class="add-circle">+</div>
+          <div style="font-size: 17px; font-weight: 500; margin-bottom: 6px;">Додати документ</div>
+          <div style="font-size: 13px; color: #333;">Оберіть потрібний документ зі списку доступних у Дії</div>
+        </div>
+
+        <!-- Карточка 5: Порядок відображення -->
+        <div class="card card-add">
+          <div class="add-circle" style="font-size: 18px;">⇄</div>
+          <div style="font-size: 17px; font-weight: 500; margin-bottom: 6px;">Порядок документів</div>
+          <div style="font-size: 13px; color: #333;">Змініть черговість відображення карток</div>
+        </div>
+
+        <!-- Карточка 6: Налаштування -->
+        <div class="card card-add">
+          <div class="add-circle" style="font-size: 18px;">•••</div>
+          <div style="font-size: 17px; font-weight: 500; margin-bottom: 6px;">Усі документи</div>
+          <div style="font-size: 13px; color: #333;">Список усіх підтягнутих цифрових документів</div>
+        </div>
+      </div>
+
+      <div class="pagination" id="pagination">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+    <!-- Нижняя панель навигации -->
+    <nav class="tabbar">
+      <div class="tab">
+        <div class="tab-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="13" height="16" rx="2"/>
+            <path d="M17 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H7"/>
+            <line x1="8" y1="9" x2="13" y2="9"/>
+            <line x1="8" y1="13" x2="13" y2="13"/>
+          </svg>
+        </div>
+        <span>Стрічка</span>
+      </div>
+
+      <div class="tab">
+        <div class="tab-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="3" width="14" height="18" rx="2"/>
+            <rect x="8" y="7" width="4" height="4" rx="0.5"/>
+            <line x1="8" y1="14" x2="16" y2="14"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+        </div>
+        <span>Документи</span>
+      </div>
+
+      <div class="tab">
+        <div class="tab-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="4"/>
+            <path d="M12 7.5L13.3 10.7L16.5 12L13.3 13.3L12 16.5L10.7 13.3L7.5 12L10.7 10.7L12 7.5Z" fill="white" stroke="none"/>
+          </svg>
+        </div>
+        <span>Дія.AI</span>
+      </div>
+
+      <div class="tab">
+        <div class="tab-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5"/>
+            <polygon points="12.5 7.5 9.5 12.5 12 12.5 11.5 16.5 14.5 11.5 12 11.5 12.5 7.5" fill="white" stroke="none"/>
+          </svg>
+        </div>
+        <span>Сервіси</span>
+      </div>
+
+      <div class="tab" id="menuTab">
+        <div class="tab-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5"/>
+            <circle cx="12" cy="9.5" r="2.5"/>
+            <path d="M7.5 18c1-2.5 3-3.5 4.5-3.5s3.5 1 4.5 3.5"/>
+          </svg>
+          <span class="badge-dot"></span>
+        </div>
+        <span>Меню</span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Секретное меню настроек -->
+  <div class="secret-modal" id="secretModal">
+    <div class="secret-sheet">
+      <div class="secret-header">
+        <h3>Налаштування документа</h3>
+        <button class="close-btn" id="closeModal">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Прізвище</label>
+        <input type="text" id="inLastName" />
+      </div>
+
+      <div class="form-group">
+        <label>Ім'я</label>
+        <input type="text" id="inFirstName" />
+      </div>
+
+      <div class="form-group">
+        <label>По батькові</label>
+        <input type="text" id="inMiddleName" />
+      </div>
+
+      <div class="form-group">
+        <label>Дата народження</label>
+        <input type="text" id="inDob" placeholder="24.06.2010" />
+      </div>
+
+      <div class="form-group">
+        <label>РНОКПП</label>
+        <input type="text" id="inRnokpp" maxlength="10" />
+      </div>
+
+      <div class="form-group">
+        <label>Біжучий рядок</label>
+        <input type="text" id="inMarquee" />
+      </div>
+
+      <div class="form-group">
+        <label>Фото (завантажити з пристрою)</label>
+        <input type="file" id="inPhoto" accept="image/*" />
+      </div>
+
+      <div class="secret-actions">
+        <button class="btn-reset" id="resetBtn">Скинути</button>
+        <button class="btn-save" id="saveBtn">Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Генерация PNG-иконок приложения "Дія" и Web App Manifest для запуска без адресной строки
+    (function setupPWA() {
+      function renderAppIcon(size) {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `600 ${Math.round(size * 0.42)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+        ctx.fillText("Дія", size / 2, size * 0.52);
+
+        return canvas.toDataURL("image/png");
+      }
+
+      const icon180 = renderAppIcon(180);
+      const icon192 = renderAppIcon(192);
+      const icon512 = renderAppIcon(512);
+
+      document.getElementById("appleTouchIcon").href = icon180;
+      document.getElementById("faviconLink").href = icon192;
+
+      const startUrl = window.location.href.split("#")[0];
+      const manifest = {
+        name: "Дія",
+        short_name: "Дія",
+        start_url: startUrl,
+        display: "standalone",
+        orientation: "portrait",
+        background_color: "#bce8e6",
+        theme_color: "#bce8e6",
+        icons: [
+          { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+          { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
+      };
+
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      document.getElementById("manifestLink").href = URL.createObjectURL(blob);
+    })();
+
+    const DEFAULT_PHOTO = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320">
+        <rect width="240" height="320" fill="#dbe7e6"/>
+        <circle cx="120" cy="112" r="46" fill="#9fb5b3"/>
+        <path d="M44 295c8-56 42-84 76-84s68 28 76 84" fill="#9fb5b3"/>
+      </svg>
+    `);
+
+    const DEFAULT_STATE = {
+      lastName: "ПРІЗВИЩЕ",
+      firstName: "ДАНИЛО",
+      middleName: "ПО БАТЬКОВІ",
+      dob: "24.06.2010",
+      rnokpp: "4035819247",
+      marquee: "діє під час воєнного стану. Ой у лузі червона калина...",
+      photo: DEFAULT_PHOTO
+    };
+
+    const STORAGE_KEY = "diia_edoc_state_v1";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...DEFAULT_STATE, ...JSON.parse(raw) } : { ...DEFAULT_STATE };
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    let state = loadState();
+    let pendingPhoto = state.photo;
+
+    function render() {
+      document.getElementById("docPhoto").src = state.photo;
+      document.getElementById("docDob").textContent = state.dob;
+      document.getElementById("docRnokpp").textContent = state.rnokpp;
+
+      const fullInline = `${state.lastName} ${state.firstName} ${state.middleName}`.toUpperCase();
+
+      document.getElementById("docFullName").innerHTML =
+        `${escapeHtml(state.lastName.toUpperCase())}<br>${escapeHtml(state.firstName.toUpperCase())}<br>${escapeHtml(state.middleName.toUpperCase())}`;
+
+      document.getElementById("marqueeText1").textContent = state.marquee;
+      document.getElementById("marqueeText2").textContent = state.marquee;
+
+      document.getElementById("card2Rnokpp").textContent = state.rnokpp;
+      document.getElementById("card2Name").textContent = fullInline;
+      document.getElementById("card2Dob").textContent = state.dob;
+      document.getElementById("card3Dob").textContent = state.dob;
+      document.getElementById("card3Name").innerHTML =
+        `${escapeHtml(state.lastName.toUpperCase())}<br>${escapeHtml(state.firstName.toUpperCase())}<br>${escapeHtml(state.middleName.toUpperCase())}`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // Пагинация при свайпе карусели
+    const carousel = document.getElementById("carousel");
+    const dots = document.querySelectorAll("#pagination .dot");
+
+    carousel.addEventListener("scroll", () => {
+      const cards = carousel.querySelectorAll(".card");
+      const center = carousel.scrollLeft + carousel.offsetWidth / 2;
+      let closestIdx = 0;
+      let minDist = Infinity;
+
+      cards.forEach((card, idx) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(center - cardCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+
+      dots.forEach((d, i) => d.classList.toggle("active", i === closestIdx));
+    }, { passive: true });
+
+    // Секретное меню: 5 быстрых тапов по "єДокумент"
+    const trigger = document.getElementById("secretTrigger");
+    const modal = document.getElementById("secretModal");
+    let tapCount = 0;
+    let tapTimer = null;
+
+    trigger.addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
+
+      if (tapCount >= 5) {
+        tapCount = 0;
+        openSecretMenu();
+      }
+    });
+
+    function openSecretMenu() {
+      document.getElementById("inLastName").value = state.lastName;
+      document.getElementById("inFirstName").value = state.firstName;
+      document.getElementById("inMiddleName").value = state.middleName;
+      document.getElementById("inDob").value = state.dob;
+      document.getElementById("inRnokpp").value = state.rnokpp;
+      document.getElementById("inMarquee").value = state.marquee;
+      document.getElementById("inPhoto").value = "";
+      pendingPhoto = state.photo;
+      modal.classList.add("open");
+    }
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    document.getElementById("inPhoto").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingPhoto = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      state = {
+        lastName: document.getElementById("inLastName").value.trim() || DEFAULT_STATE.lastName,
+        firstName: document.getElementById("inFirstName").value.trim() || DEFAULT_STATE.firstName,
+        middleName: document.getElementById("inMiddleName").value.trim() || DEFAULT_STATE.middleName,
+        dob: document.getElementById("inDob").value.trim() || DEFAULT_STATE.dob,
+        rnokpp: document.getElementById("inRnokpp").value.trim() || DEFAULT_STATE.rnokpp,
+        marquee: document.getElementById("inMarquee").value.trim() || DEFAULT_STATE.marquee,
+        photo: pendingPhoto
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+      modal.classList.remove("open");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = { ...DEFAULT_STATE };
+      pendingPhoto = state.photo;
+      render();
+      modal.classList.remove("open");
+    });
+
+    render();
+  </script>
+</body>
+</html>
