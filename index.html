@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Дія" />
   <meta name="application-name" content="Дія" />
-  <meta name="theme-color" content="#bce9dc" />
+  <meta name="theme-color" content="#b7e4ef" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" />
   <link id="faviconLink" rel="icon" type="image/png" />
   <link id="manifestLink" rel="manifest" />
@@ -28,12 +28,7 @@
       overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: #111111;
-      background-color: #bce9dc;
-      background-image:
-        radial-gradient(circle at 22% 46%, rgba(246, 212, 204, 0.85) 0%, rgba(246, 212, 204, 0) 48%),
-        radial-gradient(circle at 82% 22%, rgba(173, 232, 224, 0.9) 0%, rgba(173, 232, 224, 0) 55%),
-        radial-gradient(circle at 75% 78%, rgba(169, 235, 215, 0.95) 0%, rgba(169, 235, 215, 0) 58%),
-        linear-gradient(180deg, #c3ece0 0%, #cce8de 45%, #b4e8d8 100%);
+      background: #000000;
     }
 
     .app {
@@ -43,18 +38,24 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding-top: env(safe-area-inset-top, 12px);
+      padding-top: env(safe-area-inset-top, 10px);
+      background-color: #b7e4ef;
+      background-image:
+        radial-gradient(circle at 18% 48%, rgba(244, 214, 226, 0.88) 0%, rgba(244, 214, 226, 0) 48%),
+        radial-gradient(circle at 86% 18%, rgba(168, 229, 236, 0.92) 0%, rgba(168, 229, 236, 0) 54%),
+        radial-gradient(circle at 72% 86%, rgba(146, 208, 238, 0.96) 0%, rgba(146, 208, 238, 0) 60%),
+        linear-gradient(180deg, #bbe7ef 0%, #c6e6f0 46%, #9cd4ec 100%);
     }
 
-    /* Рабочая область с карточками */
+    /* Рабочая область: карточка посажена ниже, ближе к нижней панели */
     .stage {
       position: relative;
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding-bottom: 28px;
+      justify-content: flex-end;
+      padding-bottom: 18px;
       overflow: hidden;
     }
 
@@ -69,14 +70,14 @@
     /* Верхняя полупрозрачная карточка-подложка */
     .bg-stack {
       position: absolute;
-      top: -14px;
+      top: -13px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100vw - 74px);
-      max-width: 334px;
-      height: 60px;
+      width: calc(100vw - 66px);
+      max-width: 352px;
+      height: 54px;
       border-radius: 22px 22px 0 0;
-      background: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.30);
       pointer-events: none;
       z-index: 0;
     }
@@ -90,8 +91,8 @@
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       scrollbar-width: none;
-      padding: 0 26px;
-      gap: 14px;
+      padding: 0 20px;
+      gap: 10px;
       align-items: stretch;
     }
 
@@ -100,14 +101,14 @@
     }
 
     .card {
-      flex: 0 0 calc(100vw - 52px);
-      max-width: 356px;
-      height: 468px;
+      flex: 0 0 calc(100vw - 40px);
+      max-width: 378px;
+      height: 478px;
       scroll-snap-align: center;
       border-radius: 24px;
-      background: rgba(255, 255, 255, 0.36);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.38) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -116,30 +117,31 @@
     }
 
     .card-top {
-      padding: 24px 22px 16px 22px;
+      padding: 22px 20px 14px 20px;
     }
 
     .card-title {
-      font-size: 27px;
-      font-weight: 400;
-      letter-spacing: -0.4px;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.5px;
       color: #111111;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       line-height: 1.15;
     }
 
     .doc-main {
       display: flex;
-      gap: 18px;
+      gap: 16px;
       align-items: flex-start;
     }
 
+    /* Пропорции окна фото 1в1 как в оригинале */
     .photo-box {
-      width: 126px;
-      height: 170px;
-      border-radius: 14px;
+      width: 136px;
+      height: 186px;
+      border-radius: 16px;
       overflow: hidden;
-      background: rgba(210, 228, 224, 0.75);
+      background: rgba(214, 228, 234, 0.8);
       flex-shrink: 0;
     }
 
@@ -158,26 +160,27 @@
 
     .field-label {
       font-size: 14px;
-      font-weight: 400;
-      line-height: 1.25;
+      font-weight: 500;
+      line-height: 1.24;
       color: #141414;
+      letter-spacing: -0.1px;
     }
 
     .field-value {
       font-size: 14.5px;
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.28;
       color: #111111;
       margin-top: 2px;
-      margin-bottom: 16px;
+      margin-bottom: 15px;
       letter-spacing: -0.1px;
     }
 
-    /* Бегущая строка с оригинальным переходом из салатового в мятный */
+    /* Бегущая строка: сидит ниже под фото, шрифт плотнее */
     .marquee-bar {
       width: 100%;
       height: 25px;
-      background: linear-gradient(90deg, #c6ee94 0%, #b1e9a4 52%, #9ee7c1 100%);
+      background: linear-gradient(90deg, #c6ee92 0%, #b0e9a5 52%, #9be6c4 100%);
       display: flex;
       align-items: center;
       overflow: hidden;
@@ -191,9 +194,9 @@
       white-space: nowrap;
       animation: marqueeAnim 22s linear infinite;
       font-size: 13px;
-      font-weight: 400;
+      font-weight: 500;
       color: #111111;
-      letter-spacing: -0.1px;
+      letter-spacing: -0.15px;
     }
 
     .marquee-track span {
@@ -207,7 +210,7 @@
 
     /* Нижняя часть карточки с ФИО и кнопкой ... */
     .card-bottom {
-      padding: 18px 22px 24px 22px;
+      padding: 16px 20px 22px 20px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -215,18 +218,18 @@
     }
 
     .full-name {
-      font-size: 20.5px;
-      font-weight: 400;
-      line-height: 1.22;
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.2;
       text-transform: uppercase;
       color: #111111;
-      letter-spacing: -0.15px;
+      letter-spacing: -0.2px;
       align-self: center;
     }
 
     .dots-btn {
-      width: 34px;
-      height: 34px;
+      width: 35px;
+      height: 35px;
       border-radius: 50%;
       background: #0d0d0d;
       border: none;
@@ -236,12 +239,11 @@
       gap: 3px;
       cursor: pointer;
       flex-shrink: 0;
-      margin-bottom: 2px;
     }
 
     .dots-btn span {
-      width: 3.2px;
-      height: 3.2px;
+      width: 3.3px;
+      height: 3.3px;
       border-radius: 50%;
       background: #ffffff;
       display: block;
@@ -250,13 +252,14 @@
     /* Вспомогательные карточки в карусели */
     .card-rnokpp .rnokpp-big {
       font-size: 26px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
       margin: 18px 0 10px 0;
     }
 
     .card-rnokpp .rnokpp-sub {
       font-size: 14px;
+      font-weight: 500;
       color: #181818;
       line-height: 1.4;
     }
@@ -266,7 +269,7 @@
       align-items: center;
       text-align: center;
       padding: 28px;
-      background: rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.36);
     }
 
     .add-circle {
@@ -280,7 +283,7 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 14px;
-      font-weight: 300;
+      font-weight: 400;
     }
 
     /* Точки пагинации */
@@ -289,14 +292,14 @@
       justify-content: center;
       align-items: center;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 13px;
     }
 
     .dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.48);
       transition: background 0.2s, transform 0.2s;
     }
 
@@ -304,14 +307,15 @@
       background: #ffffff;
     }
 
-    /* Нижний таббар */
+    /* Нижний таббар: глубокий чёрный до самого низа экрана */
     .tabbar {
       position: relative;
       z-index: 2;
       background: #000000;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 10px 2px calc(env(safe-area-inset-bottom, 8px) + 8px) 2px;
+      padding: 11px 2px calc(env(safe-area-inset-bottom, 10px) + 14px) 2px;
+      flex-shrink: 0;
     }
 
     .tab {
@@ -321,16 +325,16 @@
       justify-content: center;
       gap: 5px;
       color: #ffffff;
-      font-size: 10.5px;
-      font-weight: 400;
+      font-size: 11px;
+      font-weight: 500;
       cursor: pointer;
       position: relative;
       letter-spacing: -0.1px;
     }
 
     .tab-icon {
-      width: 24px;
-      height: 24px;
+      width: 25px;
+      height: 25px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -347,7 +351,7 @@
       background: #e53935;
     }
 
-    /* Секретное меню настроек */
+    /* Секретное меню настроек (5 тапов по "єДокумент") */
     .secret-modal {
       position: fixed;
       inset: 0;
@@ -421,7 +425,7 @@
     }
 
     .form-group input:focus {
-      border-color: #b1e9a4;
+      border-color: #b0e9a5;
     }
 
     .secret-actions {
@@ -432,7 +436,7 @@
 
     .btn-save {
       flex: 1;
-      background: #b1e9a4;
+      background: #b0e9a5;
       color: #111111;
       border: none;
       border-radius: 12px;
@@ -542,22 +546,22 @@
           <!-- Карточка 4: Додати документ -->
           <div class="card card-add">
             <div class="add-circle">+</div>
-            <div style="font-size: 17px; font-weight: 500; margin-bottom: 6px;">Додати документ</div>
-            <div style="font-size: 13.5px; color: #222;">Оберіть потрібний документ зі списку доступних у Дії</div>
+            <div style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Додати документ</div>
+            <div style="font-size: 13.5px; font-weight: 500; color: #222;">Оберіть потрібний документ зі списку доступних у Дії</div>
           </div>
 
           <!-- Карточка 5: Порядок документів -->
           <div class="card card-add">
             <div class="add-circle" style="font-size: 18px;">⇄</div>
-            <div style="font-size: 17px; font-weight: 500; margin-bottom: 6px;">Порядок документів</div>
-            <div style="font-size: 13.5px; color: #222;">Змініть черговість відображення карток</div>
+            <div style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Порядок документів</div>
+            <div style="font-size: 13.5px; font-weight: 500; color: #222;">Змініть черговість відображення карток</div>
           </div>
 
           <!-- Карточка 6: Усі документи -->
           <div class="card card-add">
             <div class="add-circle" style="font-size: 18px;">•••</div>
-            <div style="font-size: 17px; font-weight: 500; margin-bottom: 6px;">Усі документи</div>
-            <div style="font-size: 13.5px; color: #222;">Список усіх підтягнутих цифрових документів</div>
+            <div style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">Усі документи</div>
+            <div style="font-size: 13.5px; font-weight: 500; color: #222;">Список усіх підтягнутих цифрових документів</div>
           </div>
         </div>
 
@@ -572,15 +576,15 @@
       </div>
     </div>
 
-    <!-- Нижняя панель навигации 1в1 -->
+    <!-- Нижняя панель навигации -->
     <nav class="tabbar">
       <div class="tab">
         <div class="tab-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <rect x="4" y="4" width="13" height="16" rx="2.5" stroke="white" stroke-width="1.9"/>
-            <path d="M17 8.5H19C19.8284 8.5 20.5 9.17157 20.5 10V18C20.5 19.1046 19.6046 20 18.5 20H8" stroke="white" stroke-width="1.9" stroke-linecap="round"/>
-            <rect x="7.5" y="7.5" width="6" height="4.5" rx="0.8" stroke="white" stroke-width="1.7"/>
-            <line x1="7.5" y1="15" x2="13.5" y2="15" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4" width="13" height="16" rx="2.5" stroke="white" stroke-width="2"/>
+            <path d="M17 8.5H19C19.8284 8.5 20.5 9.17157 20.5 10V18C20.5 19.1046 19.6046 20 18.5 20H8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <rect x="7.5" y="7.5" width="6" height="4.5" rx="0.8" stroke="white" stroke-width="1.8"/>
+            <line x1="7.5" y1="15" x2="13.5" y2="15" stroke="white" stroke-width="1.9" stroke-linecap="round"/>
           </svg>
         </div>
         <span>Стрічка</span>
@@ -588,12 +592,11 @@
 
       <div class="tab">
         <div class="tab-icon">
-          <!-- Активная залитая белая иконка Документи -->
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <rect x="5" y="3" width="14" height="18" rx="2.5" fill="white"/>
             <rect x="8" y="6.5" width="4" height="4.5" rx="0.8" fill="black"/>
-            <line x1="8" y1="14" x2="16" y2="14" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
-            <line x1="8" y1="17" x2="13" y2="17" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="8" y1="14" x2="16" y2="14" stroke="black" stroke-width="1.9" stroke-linecap="round"/>
+            <line x1="8" y1="17" x2="13" y2="17" stroke="black" stroke-width="1.9" stroke-linecap="round"/>
           </svg>
         </div>
         <span>Документи</span>
@@ -601,8 +604,8 @@
 
       <div class="tab">
         <div class="tab-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <rect x="4" y="4" width="16" height="16" rx="4.5" stroke="white" stroke-width="1.9"/>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4" width="16" height="16" rx="4.5" stroke="white" stroke-width="2"/>
             <path d="M12 7.2L13.25 10.75L16.8 12L13.25 13.25L12 16.8L10.75 13.25L7.2 12L10.75 10.75L12 7.2Z" fill="white"/>
           </svg>
         </div>
@@ -611,8 +614,8 @@
 
       <div class="tab">
         <div class="tab-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="8.5" stroke="white" stroke-width="1.9"/>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8.5" stroke="white" stroke-width="2"/>
             <path d="M12.8 7.2L9.2 12.6H12.1L11.2 16.8L14.8 11.4H11.9L12.8 7.2Z" fill="white"/>
           </svg>
         </div>
@@ -621,10 +624,10 @@
 
       <div class="tab" id="menuTab">
         <div class="tab-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="8.5" stroke="white" stroke-width="1.9"/>
-            <circle cx="12" cy="9.6" r="2.4" stroke="white" stroke-width="1.8"/>
-            <path d="M7.5 18.2C8.5 15.8 10.2 14.8 12 14.8C13.8 14.8 15.5 15.8 16.5 18.2" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8.5" stroke="white" stroke-width="2"/>
+            <circle cx="12" cy="9.6" r="2.4" stroke="white" stroke-width="1.9"/>
+            <path d="M7.5 18.2C8.5 15.8 10.2 14.8 12 14.8C13.8 14.8 15.5 15.8 16.5 18.2" stroke="white" stroke-width="1.9" stroke-linecap="round"/>
           </svg>
           <span class="badge-dot"></span>
         </div>
@@ -717,8 +720,8 @@
         start_url: startUrl,
         display: "standalone",
         orientation: "portrait",
-        background_color: "#bce9dc",
-        theme_color: "#bce9dc",
+        background_color: "#000000",
+        theme_color: "#b7e4ef",
         icons: [
           { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
           { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
@@ -731,9 +734,9 @@
 
     const DEFAULT_PHOTO = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320">
-        <rect width="240" height="320" fill="#dbe7e6"/>
-        <circle cx="120" cy="112" r="46" fill="#9fb5b3"/>
-        <path d="M44 295c8-56 42-84 76-84s68 28 76 84" fill="#9fb5b3"/>
+        <rect width="240" height="320" fill="#dbe7ea"/>
+        <circle cx="120" cy="112" r="46" fill="#9fb2b8"/>
+        <path d="M44 295c8-56 42-84 76-84s68 28 76 84" fill="#9fb2b8"/>
       </svg>
     `);
 
