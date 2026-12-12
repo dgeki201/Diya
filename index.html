@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Дія" />
   <meta name="application-name" content="Дія" />
-  <meta name="theme-color" content="#bce8e6" />
+  <meta name="theme-color" content="#bce9dc" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" />
   <link id="faviconLink" rel="icon" type="image/png" />
   <link id="manifestLink" rel="manifest" />
@@ -26,9 +26,14 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(165deg, #c6ece9 0%, #bce6e3 45%, #b2e2df 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: #111111;
+      background-color: #bce9dc;
+      background-image:
+        radial-gradient(circle at 22% 46%, rgba(246, 212, 204, 0.85) 0%, rgba(246, 212, 204, 0) 48%),
+        radial-gradient(circle at 82% 22%, rgba(173, 232, 224, 0.9) 0%, rgba(173, 232, 224, 0) 55%),
+        radial-gradient(circle at 75% 78%, rgba(169, 235, 215, 0.95) 0%, rgba(169, 235, 215, 0) 58%),
+        linear-gradient(180deg, #c3ece0 0%, #cce8de 45%, #b4e8d8 100%);
     }
 
     .app {
@@ -38,44 +43,56 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding-top: env(safe-area-inset-top, 16px);
+      padding-top: env(safe-area-inset-top, 12px);
     }
 
-    /* Фоновый силуэт верхней стопки */
+    /* Рабочая область с карточками */
+    .stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .carousel-shell {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Верхняя полупрозрачная карточка-подложка */
     .bg-stack {
       position: absolute;
-      top: calc(env(safe-area-inset-top, 16px) + 52px);
+      top: -14px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 68px);
-      max-width: 340px;
-      height: 460px;
-      border-radius: 26px;
-      background: rgba(255, 255, 255, 0.22);
+      width: calc(100vw - 74px);
+      max-width: 334px;
+      height: 60px;
+      border-radius: 22px 22px 0 0;
+      background: rgba(255, 255, 255, 0.26);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Карусель карточек */
-    .carousel-wrap {
+    .carousel {
       position: relative;
       z-index: 1;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .carousel {
+      width: 100%;
       display: flex;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       scrollbar-width: none;
-      padding: 0 34px;
+      padding: 0 26px;
       gap: 14px;
-      align-items: center;
+      align-items: stretch;
     }
 
     .carousel::-webkit-scrollbar {
@@ -83,16 +100,14 @@
     }
 
     .card {
-      flex: 0 0 calc(100vw - 68px);
-      max-width: 340px;
-      height: 455px;
+      flex: 0 0 calc(100vw - 52px);
+      max-width: 356px;
+      height: 468px;
       scroll-snap-align: center;
       border-radius: 24px;
-      background: linear-gradient(180deg, rgba(235, 249, 247, 0.78) 0%, rgba(226, 246, 244, 0.72) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 12px 32px rgba(24, 78, 76, 0.06);
+      background: rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -101,30 +116,30 @@
     }
 
     .card-top {
-      padding: 24px 22px 14px 22px;
+      padding: 24px 22px 16px 22px;
     }
 
     .card-title {
       font-size: 27px;
-      font-weight: 500;
+      font-weight: 400;
       letter-spacing: -0.4px;
       color: #111111;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       line-height: 1.15;
     }
 
     .doc-main {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       align-items: flex-start;
     }
 
     .photo-box {
-      width: 118px;
-      height: 158px;
-      border-radius: 16px;
+      width: 126px;
+      height: 170px;
+      border-radius: 14px;
       overflow: hidden;
-      background: #d3e5e4;
+      background: rgba(210, 228, 224, 0.75);
       flex-shrink: 0;
     }
 
@@ -142,45 +157,47 @@
     }
 
     .field-label {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 400;
       line-height: 1.25;
-      color: #1b1b1b;
+      color: #141414;
     }
 
     .field-value {
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.3;
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.28;
       color: #111111;
       margin-top: 2px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      letter-spacing: -0.1px;
     }
 
-    /* Бегущая строка */
+    /* Бегущая строка с оригинальным переходом из салатового в мятный */
     .marquee-bar {
       width: 100%;
-      height: 24px;
-      background: linear-gradient(90deg, #b8ea92 0%, #a5e584 50%, #b8ea92 100%);
+      height: 25px;
+      background: linear-gradient(90deg, #c6ee94 0%, #b1e9a4 52%, #9ee7c1 100%);
       display: flex;
       align-items: center;
       overflow: hidden;
       white-space: nowrap;
       position: relative;
+      flex-shrink: 0;
     }
 
     .marquee-track {
       display: inline-flex;
       white-space: nowrap;
-      animation: marqueeAnim 16s linear infinite;
-      font-size: 12.5px;
+      animation: marqueeAnim 22s linear infinite;
+      font-size: 13px;
       font-weight: 400;
       color: #111111;
       letter-spacing: -0.1px;
     }
 
     .marquee-track span {
-      padding-right: 28px;
+      padding-right: 32px;
     }
 
     @keyframes marqueeAnim {
@@ -188,9 +205,9 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Нижняя часть карточки с ФИО */
+    /* Нижняя часть карточки с ФИО и кнопкой ... */
     .card-bottom {
-      padding: 16px 22px 24px 22px;
+      padding: 18px 22px 24px 22px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -198,19 +215,20 @@
     }
 
     .full-name {
-      font-size: 21px;
-      font-weight: 500;
+      font-size: 20.5px;
+      font-weight: 400;
       line-height: 1.22;
       text-transform: uppercase;
       color: #111111;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.15px;
+      align-self: center;
     }
 
     .dots-btn {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: #0c0c0c;
+      background: #0d0d0d;
       border: none;
       display: flex;
       align-items: center;
@@ -218,11 +236,12 @@
       gap: 3px;
       cursor: pointer;
       flex-shrink: 0;
+      margin-bottom: 2px;
     }
 
     .dots-btn span {
-      width: 3.5px;
-      height: 3.5px;
+      width: 3.2px;
+      height: 3.2px;
       border-radius: 50%;
       background: #ffffff;
       display: block;
@@ -237,8 +256,8 @@
     }
 
     .card-rnokpp .rnokpp-sub {
-      font-size: 13.5px;
-      color: #222;
+      font-size: 14px;
+      color: #181818;
       line-height: 1.4;
     }
 
@@ -247,16 +266,16 @@
       align-items: center;
       text-align: center;
       padding: 28px;
-      background: rgba(235, 249, 247, 0.55);
+      background: rgba(255, 255, 255, 0.32);
     }
 
     .add-circle {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background: #111;
-      color: #fff;
-      font-size: 28px;
+      background: #111111;
+      color: #ffffff;
+      font-size: 26px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -270,7 +289,7 @@
       justify-content: center;
       align-items: center;
       gap: 8px;
-      margin-top: 18px;
+      margin-top: 14px;
     }
 
     .dot {
@@ -283,7 +302,6 @@
 
     .dot.active {
       background: #ffffff;
-      transform: scale(1.15);
     }
 
     /* Нижний таббар */
@@ -293,8 +311,7 @@
       background: #000000;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 10px 4px calc(env(safe-area-inset-bottom, 8px) + 8px) 4px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 10px 2px calc(env(safe-area-inset-bottom, 8px) + 8px) 2px;
     }
 
     .tab {
@@ -308,6 +325,7 @@
       font-weight: 400;
       cursor: pointer;
       position: relative;
+      letter-spacing: -0.1px;
     }
 
     .tab-icon {
@@ -321,10 +339,10 @@
 
     .badge-dot {
       position: absolute;
-      top: -1px;
-      right: -2px;
-      width: 7px;
-      height: 7px;
+      top: 0px;
+      right: 0px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       background: #e53935;
     }
@@ -403,7 +421,7 @@
     }
 
     .form-group input:focus {
-      border-color: #a5e584;
+      border-color: #b1e9a4;
     }
 
     .secret-actions {
@@ -414,7 +432,7 @@
 
     .btn-save {
       flex: 1;
-      background: #a5e584;
+      background: #b1e9a4;
       color: #111111;
       border: none;
       border-radius: 12px;
@@ -437,130 +455,132 @@
 </head>
 <body>
   <div class="app">
-    <div class="bg-stack"></div>
+    <div class="stage">
+      <div class="carousel-shell">
+        <div class="bg-stack"></div>
 
-    <div class="carousel-wrap">
-      <div class="carousel" id="carousel">
-        <!-- Карточка 1: єДокумент -->
-        <div class="card" id="mainCard">
-          <div class="card-top">
-            <div class="card-title" id="secretTrigger">єДокумент</div>
-            <div class="doc-main">
-              <div class="photo-box">
-                <img id="docPhoto" alt="Фото" />
+        <div class="carousel" id="carousel">
+          <!-- Карточка 1: єДокумент -->
+          <div class="card" id="mainCard">
+            <div class="card-top">
+              <div class="card-title" id="secretTrigger">єДокумент</div>
+              <div class="doc-main">
+                <div class="photo-box">
+                  <img id="docPhoto" alt="Фото" />
+                </div>
+                <div class="doc-fields">
+                  <div class="field-label">Дата<br>народження:</div>
+                  <div class="field-value" id="docDob">24.06.2010</div>
+                  <div class="field-label">РНОКПП:</div>
+                  <div class="field-value" id="docRnokpp">4035209491</div>
+                </div>
               </div>
-              <div class="doc-fields">
-                <div class="field-label">Дата<br>народження:</div>
-                <div class="field-value" id="docDob">24.06.2010</div>
-                <div class="field-label">РНОКПП:</div>
-                <div class="field-value" id="docRnokpp">4035819247</div>
+            </div>
+
+            <div class="marquee-bar">
+              <div class="marquee-track">
+                <span id="marqueeText1">Документ діє під час воєнного стану. Ой у лузі червона калина похилилася, чогось наша славна Україна зажурилася. А ми тую червону калину підіймемо •</span>
+                <span id="marqueeText2">Документ діє під час воєнного стану. Ой у лузі червона калина похилилася, чогось наша славна Україна зажурилася. А ми тую червону калину підіймемо •</span>
               </div>
             </div>
-          </div>
 
-          <div class="marquee-bar">
-            <div class="marquee-track" id="marqueeTrack">
-              <span id="marqueeText1">діє під час воєнного стану. Ой у лузі червона калина...</span>
-              <span id="marqueeText2">діє під час воєнного стану. Ой у лузі червона калина...</span>
+            <div class="card-bottom">
+              <div class="full-name" id="docFullName">
+                ПРІЗВИЩЕ<br>
+                ДАНИЛО<br>
+                ПО БАТЬКОВІ
+              </div>
+              <button class="dots-btn" aria-label="Меню документа">
+                <span></span><span></span><span></span>
+              </button>
             </div>
           </div>
 
-          <div class="card-bottom">
-            <div class="full-name" id="docFullName">
-              ПРІЗВИЩЕ<br>
-              ДАНИЛО<br>
-              ПО БАТЬКОВІ
+          <!-- Карточка 2: Картка платника податків -->
+          <div class="card card-rnokpp">
+            <div class="card-top">
+              <div class="card-title">Картка платника податків</div>
+              <div class="rnokpp-sub">РНОКПП (ІПН)</div>
+              <div class="rnokpp-big" id="card2Rnokpp">4035209491</div>
+              <div class="rnokpp-sub" id="card2Name">ПРІЗВИЩЕ ДАНИЛО ПО БАТЬКОВІ</div>
             </div>
-            <button class="dots-btn" aria-label="Меню документа">
-              <span></span><span></span><span></span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Карточка 2: Картка платника податків -->
-        <div class="card card-rnokpp">
-          <div class="card-top">
-            <div class="card-title">Картка платника податків</div>
-            <div class="rnokpp-sub">РНОКПП (ІПН)</div>
-            <div class="rnokpp-big" id="card2Rnokpp">4035819247</div>
-            <div class="rnokpp-sub" id="card2Name">ПРІЗВИЩЕ ДАНИЛО ПО БАТЬКОВІ</div>
-          </div>
-          <div class="marquee-bar">
-            <div class="marquee-track">
-              <span>Перевірено Державною податковою службою України •</span>
-              <span>Перевірено Державною податковою службою України •</span>
+            <div class="marquee-bar">
+              <div class="marquee-track">
+                <span>Перевірено Державною податковою службою України •</span>
+                <span>Перевірено Державною податковою службою України •</span>
+              </div>
+            </div>
+            <div class="card-bottom">
+              <div class="field-label">Дата народження: <span id="card2Dob">24.06.2010</span></div>
+              <button class="dots-btn" aria-label="Меню">
+                <span></span><span></span><span></span>
+              </button>
             </div>
           </div>
-          <div class="card-bottom">
-            <div class="field-label">Дата народження: <strong id="card2Dob">24.06.2010</strong></div>
-            <button class="dots-btn" aria-label="Меню">
-              <span></span><span></span><span></span>
-            </button>
-          </div>
-        </div>
 
-        <!-- Карточка 3: Свідоцтво про народження -->
-        <div class="card">
-          <div class="card-top">
-            <div class="card-title">Свідоцтво про народження</div>
-            <div class="field-label">Серія та номер:</div>
-            <div class="field-value">І-КИ № 482910</div>
-            <div class="field-label">Дата народження:</div>
-            <div class="field-value" id="card3Dob">24.06.2010</div>
-          </div>
-          <div class="card-bottom">
-            <div class="full-name" id="card3Name">
-              ПРІЗВИЩЕ<br>
-              ДАНИЛО<br>
-              ПО БАТЬКОВІ
+          <!-- Карточка 3: Свідоцтво про народження -->
+          <div class="card">
+            <div class="card-top">
+              <div class="card-title">Свідоцтво про народження</div>
+              <div class="field-label">Серія та номер:</div>
+              <div class="field-value">І-КИ № 482910</div>
+              <div class="field-label">Дата народження:</div>
+              <div class="field-value" id="card3Dob">24.06.2010</div>
             </div>
-            <button class="dots-btn" aria-label="Меню">
-              <span></span><span></span><span></span>
-            </button>
+            <div class="card-bottom">
+              <div class="full-name" id="card3Name">
+                ПРІЗВИЩЕ<br>
+                ДАНИЛО<br>
+                ПО БАТЬКОВІ
+              </div>
+              <button class="dots-btn" aria-label="Меню">
+                <span></span><span></span><span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Карточка 4: Додати документ -->
+          <div class="card card-add">
+            <div class="add-circle">+</div>
+            <div style="font-size: 17px; font-weight: 500; margin-bottom: 6px;">Додати документ</div>
+            <div style="font-size: 13.5px; color: #222;">Оберіть потрібний документ зі списку доступних у Дії</div>
+          </div>
+
+          <!-- Карточка 5: Порядок документів -->
+          <div class="card card-add">
+            <div class="add-circle" style="font-size: 18px;">⇄</div>
+            <div style="font-size: 17px; font-weight: 500; margin-bottom: 6px;">Порядок документів</div>
+            <div style="font-size: 13.5px; color: #222;">Змініть черговість відображення карток</div>
+          </div>
+
+          <!-- Карточка 6: Усі документи -->
+          <div class="card card-add">
+            <div class="add-circle" style="font-size: 18px;">•••</div>
+            <div style="font-size: 17px; font-weight: 500; margin-bottom: 6px;">Усі документи</div>
+            <div style="font-size: 13.5px; color: #222;">Список усіх підтягнутих цифрових документів</div>
           </div>
         </div>
 
-        <!-- Карточка 4: Додати документ -->
-        <div class="card card-add">
-          <div class="add-circle">+</div>
-          <div style="font-size: 17px; font-weight: 500; margin-bottom: 6px;">Додати документ</div>
-          <div style="font-size: 13px; color: #333;">Оберіть потрібний документ зі списку доступних у Дії</div>
+        <div class="pagination" id="pagination">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
         </div>
-
-        <!-- Карточка 5: Порядок відображення -->
-        <div class="card card-add">
-          <div class="add-circle" style="font-size: 18px;">⇄</div>
-          <div style="font-size: 17px; font-weight: 500; margin-bottom: 6px;">Порядок документів</div>
-          <div style="font-size: 13px; color: #333;">Змініть черговість відображення карток</div>
-        </div>
-
-        <!-- Карточка 6: Налаштування -->
-        <div class="card card-add">
-          <div class="add-circle" style="font-size: 18px;">•••</div>
-          <div style="font-size: 17px; font-weight: 500; margin-bottom: 6px;">Усі документи</div>
-          <div style="font-size: 13px; color: #333;">Список усіх підтягнутих цифрових документів</div>
-        </div>
-      </div>
-
-      <div class="pagination" id="pagination">
-        <div class="dot active"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
       </div>
     </div>
 
-    <!-- Нижняя панель навигации -->
+    <!-- Нижняя панель навигации 1в1 -->
     <nav class="tabbar">
       <div class="tab">
         <div class="tab-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="4" width="13" height="16" rx="2"/>
-            <path d="M17 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H7"/>
-            <line x1="8" y1="9" x2="13" y2="9"/>
-            <line x1="8" y1="13" x2="13" y2="13"/>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4" width="13" height="16" rx="2.5" stroke="white" stroke-width="1.9"/>
+            <path d="M17 8.5H19C19.8284 8.5 20.5 9.17157 20.5 10V18C20.5 19.1046 19.6046 20 18.5 20H8" stroke="white" stroke-width="1.9" stroke-linecap="round"/>
+            <rect x="7.5" y="7.5" width="6" height="4.5" rx="0.8" stroke="white" stroke-width="1.7"/>
+            <line x1="7.5" y1="15" x2="13.5" y2="15" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </div>
         <span>Стрічка</span>
@@ -568,11 +588,12 @@
 
       <div class="tab">
         <div class="tab-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="3" width="14" height="18" rx="2"/>
-            <rect x="8" y="7" width="4" height="4" rx="0.5"/>
-            <line x1="8" y1="14" x2="16" y2="14"/>
-            <line x1="8" y1="17" x2="13" y2="17"/>
+          <!-- Активная залитая белая иконка Документи -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="3" width="14" height="18" rx="2.5" fill="white"/>
+            <rect x="8" y="6.5" width="4" height="4.5" rx="0.8" fill="black"/>
+            <line x1="8" y1="14" x2="16" y2="14" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="8" y1="17" x2="13" y2="17" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </div>
         <span>Документи</span>
@@ -580,9 +601,9 @@
 
       <div class="tab">
         <div class="tab-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="4" width="16" height="16" rx="4"/>
-            <path d="M12 7.5L13.3 10.7L16.5 12L13.3 13.3L12 16.5L10.7 13.3L7.5 12L10.7 10.7L12 7.5Z" fill="white" stroke="none"/>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4" width="16" height="16" rx="4.5" stroke="white" stroke-width="1.9"/>
+            <path d="M12 7.2L13.25 10.75L16.8 12L13.25 13.25L12 16.8L10.75 13.25L7.2 12L10.75 10.75L12 7.2Z" fill="white"/>
           </svg>
         </div>
         <span>Дія.AI</span>
@@ -590,9 +611,9 @@
 
       <div class="tab">
         <div class="tab-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="8.5"/>
-            <polygon points="12.5 7.5 9.5 12.5 12 12.5 11.5 16.5 14.5 11.5 12 11.5 12.5 7.5" fill="white" stroke="none"/>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8.5" stroke="white" stroke-width="1.9"/>
+            <path d="M12.8 7.2L9.2 12.6H12.1L11.2 16.8L14.8 11.4H11.9L12.8 7.2Z" fill="white"/>
           </svg>
         </div>
         <span>Сервіси</span>
@@ -600,10 +621,10 @@
 
       <div class="tab" id="menuTab">
         <div class="tab-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="8.5"/>
-            <circle cx="12" cy="9.5" r="2.5"/>
-            <path d="M7.5 18c1-2.5 3-3.5 4.5-3.5s3.5 1 4.5 3.5"/>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8.5" stroke="white" stroke-width="1.9"/>
+            <circle cx="12" cy="9.6" r="2.4" stroke="white" stroke-width="1.8"/>
+            <path d="M7.5 18.2C8.5 15.8 10.2 14.8 12 14.8C13.8 14.8 15.5 15.8 16.5 18.2" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
           <span class="badge-dot"></span>
         </div>
@@ -612,7 +633,7 @@
     </nav>
   </div>
 
-  <!-- Секретное меню настроек -->
+  <!-- Секретное меню настроек (5 тапов по "єДокумент") -->
   <div class="secret-modal" id="secretModal">
     <div class="secret-sheet">
       <div class="secret-header">
@@ -663,7 +684,6 @@
   </div>
 
   <script>
-    // Генерация PNG-иконок приложения "Дія" и Web App Manifest для запуска без адресной строки
     (function setupPWA() {
       function renderAppIcon(size) {
         const canvas = document.createElement("canvas");
@@ -697,8 +717,8 @@
         start_url: startUrl,
         display: "standalone",
         orientation: "portrait",
-        background_color: "#bce8e6",
-        theme_color: "#bce8e6",
+        background_color: "#bce9dc",
+        theme_color: "#bce9dc",
         icons: [
           { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
           { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
@@ -722,12 +742,12 @@
       firstName: "ДАНИЛО",
       middleName: "ПО БАТЬКОВІ",
       dob: "24.06.2010",
-      rnokpp: "4035819247",
-      marquee: "діє під час воєнного стану. Ой у лузі червона калина...",
+      rnokpp: "4035209491",
+      marquee: "Документ діє під час воєнного стану. Ой у лузі червона калина похилилася, чогось наша славна Україна зажурилася. А ми тую червону калину підіймемо •",
       photo: DEFAULT_PHOTO
     };
 
-    const STORAGE_KEY = "diia_edoc_state_v1";
+    const STORAGE_KEY = "diia_edoc_state_v2";
 
     function loadState() {
       try {
@@ -768,7 +788,6 @@
       }[m]));
     }
 
-    // Пагинация при свайпе карусели
     const carousel = document.getElementById("carousel");
     const dots = document.querySelectorAll("#pagination .dot");
 
@@ -790,7 +809,6 @@
       dots.forEach((d, i) => d.classList.toggle("active", i === closestIdx));
     }, { passive: true });
 
-    // Секретное меню: 5 быстрых тапов по "єДокумент"
     const trigger = document.getElementById("secretTrigger");
     const modal = document.getElementById("secretModal");
     let tapCount = 0;
