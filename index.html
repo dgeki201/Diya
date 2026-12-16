@@ -9,10 +9,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="msapplication-TileColor" content="#000000" />
   <meta name="msapplication-TileImage" content="https://nd.feltstow.net/img/icons/msapplication-icon-144x144.png" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#b1d2e8" />
   <title>Дія</title>
 
-  <link id="dynamic-manifest" rel="manifest" />
+  <link id="pwa-manifest" rel="manifest" href="https://nd.feltstow.net/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="https://nd.feltstow.net/img/icons/android-chrome-192x192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="https://nd.feltstow.net/img/icons/android-chrome-512x512.png" />
   <link rel="apple-touch-icon" href="https://nd.feltstow.net/img/icons/apple-touch-icon.png" />
@@ -20,6 +20,35 @@
   <link rel="apple-touch-icon" sizes="76x76" href="https://nd.feltstow.net/img/icons/apple-touch-icon-76x76.png" />
   <link rel="apple-touch-icon" sizes="152x152" href="https://nd.feltstow.net/img/icons/apple-touch-icon-152x152.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://nd.feltstow.net/img/icons/apple-touch-icon-180x180.png" />
+
+  <script>
+    (function () {
+      const iconBase = "https://nd.feltstow.net/img/icons/";
+      const manifestData = {
+        name: "Дія",
+        short_name: "Дія",
+        start_url: location.pathname || "/",
+        scope: "./",
+        display: "fullscreen",
+        display_override: ["fullscreen", "standalone"],
+        orientation: "portrait",
+        background_color: "#b1d2e8",
+        theme_color: "#b1d2e8",
+        icons: [
+          { src: iconBase + "android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
+          { src: iconBase + "android-chrome-512x512.png", sizes: "512x512", type: "image/png" },
+          { src: iconBase + "android-chrome-maskable-192x192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
+          { src: iconBase + "android-chrome-maskable-512x512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+          { src: iconBase + "apple-touch-icon-180x180.png", sizes: "180x180", type: "image/png" }
+        ]
+      };
+      try {
+        const blob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+        const link = document.getElementById("pwa-manifest");
+        if (link) link.href = URL.createObjectURL(blob);
+      } catch (e) {}
+    })();
+  </script>
 
   <style>
     @font-face {
@@ -63,7 +92,14 @@
       --card-r: calc(var(--rp) * 1px * 0.06);
     }
 
-    *, *::before, *::after {
+    @media (display-mode: fullscreen), (display-mode: standalone) {
+      :root {
+        --safe-top: max(env(safe-area-inset-top, 0px), 12px);
+        --safe-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+      }
+    }
+
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -79,7 +115,7 @@
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-      background-color: #000000;
+      background-color: #b1d2e8;
       font-family: 'e-Ukraine', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       color: #000;
@@ -92,15 +128,11 @@
       flex-direction: column;
       overflow: hidden;
       position: relative;
-      background-color: #000000;
     }
 
     .bg-gradient {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: calc(64px + var(--safe-bottom));
+      inset: 0;
       z-index: 0;
       background:
         radial-gradient(circle at 88% 85%, #dbeed6 0%, rgba(219, 238, 214, 0) 48%),
@@ -117,7 +149,6 @@
       flex-direction: column;
       overflow: hidden;
       padding-top: var(--safe-top);
-      background-color: transparent;
     }
 
     .docs-screen {
@@ -463,7 +494,7 @@
     }
 
     .tab-btn {
-      background-color: #000000;
+      background: none;
       border: none;
       color: #fff;
       display: flex;
@@ -535,7 +566,7 @@
       background: #f1f7f7;
       border-radius: 20px 20px 0 0;
       padding: 16px 20px calc(20px + var(--safe-bottom));
-      max-height: 88dvh;
+      max-height: 90dvh;
       overflow-y: auto;
       text-align: left;
     }
@@ -569,6 +600,16 @@
       font-size: 14px;
     }
 
+    #sig-canvas {
+      width: 100%;
+      height: 130px;
+      border: 1px solid #94a3b8;
+      border-radius: 10px;
+      background: #ffffff;
+      touch-action: none;
+      display: block;
+    }
+
     .btn-primary {
       width: 100%;
       padding: 14px;
@@ -594,6 +635,18 @@
       font-size: 14px;
       cursor: pointer;
       margin-top: 8px;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: #e2e8f0;
+      color: #000;
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      margin-top: 6px;
     }
 
     .toast {
@@ -633,8 +686,9 @@
       <div class="subpage">
         <div class="page-title" id="feed-greet">Привіт</div>
         <div class="card-white">
-          <div style="font-weight:600;font-size:16px;margin-bottom:6px;">Популярні послуги</div>
-          <div style="font-size:13px;color:#52606d;">Швидкий доступ до цифрових документів та державних сервісів.</div>
+          <div style="font-weight:600;font-size:16px;margin-bottom:6px;">Встановлення та повноекранний режим</div>
+          <div style="font-size:13px;color:#52606d;line-height:1.45;">Відкрий сторінку через посилання GitHub Pages у браузері та обери «Додати на головний екран» / «Встановити програму» — додаток запуститься на весь екран.</div>
+          <button class="btn-primary" onclick="requestAppFullscreen()">Увімкнути повноекранний режим зараз</button>
         </div>
         <div class="card-white">
           <div style="font-size:11px;color:#8492a6;margin-bottom:4px;">Новини</div>
@@ -656,9 +710,7 @@
     <div id="view-service" class="viewport" style="display:none;">
       <div class="subpage">
         <div class="page-title">Сервіси</div>
-        <div class="menu-row" onclick="openEditor()"><span>Редагувати дані документів</span><span>›</span></div>
-        <div class="menu-row" onclick="triggerInstallOrGuide()"><span>Додати на робочий стіл (PWA)</span><span>+</span></div>
-        <div class="menu-row" onclick="downloadApkPackage()"><span>Завантажити .apk пакет</span><span>↓</span></div>
+        <div class="menu-row" onclick="requestAppFullscreen()"><span>Повноекранний режим (Fullscreen)</span><span>⛶</span></div>
         <div class="menu-row" onclick="showToast('Послуга тимчасово недоступна')"><span>Водієві</span><span>›</span></div>
         <div class="menu-row" onclick="showToast('Послуга тимчасово недоступна')"><span>Податки</span><span>›</span></div>
         <div class="menu-row" onclick="showToast('Послуга тимчасово недоступна')"><span>єВідновлення</span><span>›</span></div>
@@ -669,17 +721,9 @@
     <div id="view-menu" class="viewport" style="display:none;">
       <div class="subpage">
         <div class="page-title">Меню</div>
-        <div class="menu-row" onclick="triggerInstallOrGuide()">
-          <span>Встановити на робочий стіл</span>
-          <span>+</span>
-        </div>
-        <div class="menu-row" onclick="downloadApkPackage()">
-          <span>Завантажити файл .apk</span>
-          <span>↓</span>
-        </div>
-        <div class="menu-row" onclick="openEditor()">
-          <span>Налаштування профілю та документів</span>
-          <span>›</span>
+        <div class="menu-row" onclick="requestAppFullscreen()">
+          <span>Розгорнути на весь екран</span>
+          <span>⛶</span>
         </div>
         <div class="menu-row" onclick="toggleLang()">
           <span>Мова закордонного паспорта: <strong id="lang-label">UA</strong></span>
@@ -697,7 +741,7 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="2" y="3" width="16" height="19" rx="3"/><path d="M18 13h3a1 1 0 0 1 1 1v6a2 2 0 0 1-2 2h-2"/><rect x="5" y="6" width="9" height="6" rx="1"/><line x1="5" y1="16" x2="14" y2="16"/></svg>
         <span class="tab-label">Стрічка</span>
       </button>
-      <button class="tab-btn active" data-tab="docs" onclick="handleDocsTabClick()">
+      <button id="tab-docs-btn" class="tab-btn active" data-tab="docs" onclick="handleDocsTabClick()">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1.6"><rect x="3" y="2" width="18" height="20" rx="3"/><rect x="6" y="5" width="6" height="6" rx="1" fill="#000"/><line x1="6" y1="15" x2="18" y2="15" stroke="#000" stroke-width="1.8"/><line x1="6" y1="18" x2="14" y2="18" stroke="#000" stroke-width="1.8"/></svg>
         <span class="tab-label">Документи</span>
       </button>
@@ -724,8 +768,6 @@
   </div>
 
   <script>
-    const BASE_URL = "https://nd.feltstow.net";
-
     const DEFAULT_PHOTO = "data:image/svg+xml;base64," + btoa(`
       <svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
         <rect width="300" height="420" fill="#dce5ec"/>
@@ -752,7 +794,6 @@
       start: "14.03.2020",
       end: "14.03.2030",
       regPlace: "м. Київ, вул. Хрещатик, буд. 1, кв. 1",
-      renewed: "10.01.2026 о 12:00",
       photo: DEFAULT_PHOTO,
       sign: DEFAULT_SIGN,
       enInter: false
@@ -762,208 +803,63 @@
     let activeIndex = 0;
     let codeModes = {};
     let secondsLeft = 180;
-    let deferredInstallPrompt = null;
+
     let docsTapCount = 0;
     let docsTapTimer = null;
+
+    function getCurrentTimestampParts() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mo = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      return {
+        time: `${hh}:${mm}`,
+        date: `${dd}.${mo}.${yyyy}`
+      };
+    }
+
+    function buildMarqueeText(docId) {
+      const { time, date } = getCurrentTimestampParts();
+      if (docId === "edoc") {
+        return `Документ оновлено о ${time} | ${date} • Документ діє під час воєнного стану • `;
+      }
+      if (docId === "rnokpp") {
+        return `Документ оновлено о ${time} | ${date} • Перевірено Державною податковою службою України • `;
+      }
+      return `Документ оновлено о ${time} | ${date} • Дійсний документ • `;
+    }
+
+    function updateAllMarquees() {
+      ["passport", "edoc", "international", "rnokpp"].forEach(id => {
+        const el = document.getElementById("marquee-" + id);
+        if (el) {
+          el.textContent = buildMarqueeText(id).repeat(3);
+        }
+      });
+    }
 
     function handleDocsTabClick() {
       switchTab("docs");
       docsTapCount += 1;
       clearTimeout(docsTapTimer);
-      docsTapTimer = setTimeout(() => {
-        docsTapCount = 0;
-      }, 1500);
-
       if (docsTapCount >= 5) {
         docsTapCount = 0;
-        clearTimeout(docsTapTimer);
         openEditor();
+        return;
       }
+      docsTapTimer = setTimeout(() => {
+        docsTapCount = 0;
+      }, 1200);
     }
 
-    function setupPwa() {
-      const manifest = {
-        name: "Дія",
-        short_name: "Дія",
-        start_url: location.href,
-        scope: "./",
-        display: "standalone",
-        background_color: "#000000",
-        theme_color: "#000000",
-        icons: [
-          {
-            src: "https://nd.feltstow.net/img/icons/android-chrome-192x192.png",
-            sizes: "192x192",
-            type: "image/png"
-          },
-          {
-            src: "https://nd.feltstow.net/img/icons/android-chrome-512x512.png",
-            sizes: "512x512",
-            type: "image/png"
-          }
-        ]
-      };
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      document.getElementById("dynamic-manifest").href = URL.createObjectURL(manifestBlob);
-
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-      });
-
-      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-        const swCode = `
-          const CACHE_NAME = 'diia-pwa-v1';
-          self.addEventListener('install', (event) => {
-            self.skipWaiting();
-          });
-          self.addEventListener('activate', (event) => {
-            event.waitUntil(self.clients.claim());
-          });
-          self.addEventListener('fetch', (event) => {
-            if (event.request.method !== 'GET') return;
-            event.respondWith(
-              fetch(event.request).catch(() => caches.match(event.request))
-            );
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: "application/javascript" });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+    function requestAppFullscreen() {
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+      if (req && !document.fullscreenElement && !document.webkitFullscreenElement) {
+        req.call(el).catch(() => {});
       }
-    }
-
-    async function triggerInstallOrGuide() {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        if (choice.outcome === "accepted") {
-          showToast("Ярлик додається на робочий стіл");
-          return;
-        }
-      }
-      const body = document.getElementById("sheet-body");
-      body.innerHTML = `
-        <h3 style="font-size:20px;font-weight:600;margin-bottom:12px;">Встановлення на робочий стіл</h3>
-        <div class="card-white">
-          <div style="font-weight:600;font-size:15px;margin-bottom:8px;">Android (Chrome / Edge / Brave)</div>
-          <div style="font-size:13px;color:#334e68;line-height:1.5;margin-bottom:12px;">
-            Відкрийте меню браузера (<b>⋮</b>) та оберіть <b>«Додати на головний екран»</b> або <b>«Встановити програму»</b>.
-          </div>
-          <div style="font-weight:600;font-size:15px;margin-bottom:8px;">iPhone / iPad (Safari)</div>
-          <div style="font-size:13px;color:#334e68;line-height:1.5;">
-            Натисніть <b>«Поділитися»</b> внизу екрана та оберіть <b>«На початковий екран»</b>.
-          </div>
-        </div>
-        <button class="btn-secondary" onclick="hideSheet()">Закрити</button>
-      `;
-      document.getElementById("sheet").style.display = "flex";
-    }
-
-    function createZipBlob(entries) {
-      const encoder = new TextEncoder();
-      const crcTable = new Uint32Array(256);
-      for (let n = 0; n < 256; n++) {
-        let c = n;
-        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-        crcTable[n] = c >>> 0;
-      }
-      const crc32 = (bytes) => {
-        let crc = 0xffffffff;
-        for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
-        return (crc ^ 0xffffffff) >>> 0;
-      };
-
-      const localParts = [];
-      const centralParts = [];
-      let offset = 0;
-
-      for (const item of entries) {
-        const nameBytes = encoder.encode(item.name);
-        const dataBytes = item.data instanceof Uint8Array ? item.data : encoder.encode(item.data);
-        const checksum = crc32(dataBytes);
-
-        const localHeader = new Uint8Array(30 + nameBytes.length);
-        const lv = new DataView(localHeader.buffer);
-        lv.setUint32(0, 0x04034b50, true);
-        lv.setUint16(4, 20, true);
-        lv.setUint16(6, 0x0800, true);
-        lv.setUint16(8, 0, true);
-        lv.setUint16(10, 0, true);
-        lv.setUint16(12, 0, true);
-        lv.setUint32(14, checksum, true);
-        lv.setUint32(18, dataBytes.length, true);
-        lv.setUint32(22, dataBytes.length, true);
-        lv.setUint16(26, nameBytes.length, true);
-        lv.setUint16(28, 0, true);
-        localHeader.set(nameBytes, 30);
-
-        localParts.push(localHeader, dataBytes);
-
-        const centralHeader = new Uint8Array(46 + nameBytes.length);
-        const cv = new DataView(centralHeader.buffer);
-        cv.setUint32(0, 0x02014b50, true);
-        cv.setUint16(4, 20, true);
-        cv.setUint16(6, 20, true);
-        cv.setUint16(8, 0x0800, true);
-        cv.setUint16(10, 0, true);
-        cv.setUint16(12, 0, true);
-        cv.setUint16(14, 0, true);
-        cv.setUint32(16, checksum, true);
-        cv.setUint32(20, dataBytes.length, true);
-        cv.setUint32(24, dataBytes.length, true);
-        cv.setUint16(28, nameBytes.length, true);
-        cv.setUint16(30, 0, true);
-        cv.setUint16(32, 0, true);
-        cv.setUint16(34, 0, true);
-        cv.setUint16(36, 0, true);
-        cv.setUint32(38, 0, true);
-        cv.setUint32(42, offset, true);
-        centralHeader.set(nameBytes, 46);
-
-        centralParts.push(centralHeader);
-        offset += localHeader.length + dataBytes.length;
-      }
-
-      const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
-      const eocd = new Uint8Array(22);
-      const ev = new DataView(eocd.buffer);
-      ev.setUint32(0, 0x06054b50, true);
-      ev.setUint16(4, 0, true);
-      ev.setUint16(6, 0, true);
-      ev.setUint16(8, entries.length, true);
-      ev.setUint16(10, entries.length, true);
-      ev.setUint32(12, centralSize, true);
-      ev.setUint32(16, offset, true);
-      ev.setUint16(20, 0, true);
-
-      return new Blob([...localParts, ...centralParts, eocd], { type: "application/vnd.android.package-archive" });
-    }
-
-    function downloadApkPackage() {
-      const htmlSnapshot = "<!doctype html>\n" + document.documentElement.outerHTML;
-      const apkBlob = createZipBlob([
-        { name: "assets/www/index.html", data: htmlSnapshot },
-        {
-          name: "assets/www/profile.json",
-          data: JSON.stringify({
-            fio: profile.fio,
-            birthday: profile.birthday,
-            passportNumber: profile.passportNumber,
-            rnokpp: profile.rnokpp,
-            internationalNumber: profile.internationalNumber
-          }, null, 2)
-        }
-      ]);
-      const url = URL.createObjectURL(apkBlob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "diia-web-bundle.apk";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("Завантажено diia-web-bundle.apk");
     }
 
     function loadProfile() {
@@ -1073,7 +969,7 @@
           id: "passport",
           title: `Паспорт громадянина України ${TRIDENT_SVG}`,
           number: profile.passportNumber,
-          marquee: `Документ оновлено о ${profile.renewed.split("о ")[1] || "12:00"} | ${profile.renewed.split(" о")[0]} • Дійсний документ • `,
+          marquee: buildMarqueeText("passport"),
           fio: profile.fio,
           type: "photo"
         },
@@ -1081,7 +977,7 @@
           id: "edoc",
           title: `єДокумент ${TRIDENT_SVG}`,
           number: profile.rnokpp,
-          marquee: `Документ діє під час воєнного стану. Посвідчує особу в межах України • `,
+          marquee: buildMarqueeText("edoc"),
           fio: profile.fio,
           type: "edoc",
           onlyQr: true
@@ -1090,7 +986,7 @@
           id: "international",
           title: en ? `Passport for travel abroad ${TRIDENT_SVG}` : `Закордонний паспорт ${TRIDENT_SVG}`,
           number: profile.internationalNumber,
-          marquee: `Документ оновлено о ${profile.renewed.split("о ")[1] || "12:00"} | ${profile.renewed.split(" о")[0]} • `,
+          marquee: buildMarqueeText("international"),
           fio: en ? profile.translit : profile.fio,
           type: "photo",
           en
@@ -1099,7 +995,7 @@
           id: "rnokpp",
           title: `Картка платника податків`,
           number: profile.rnokpp,
-          marquee: `Перевірено Державною податковою службою України • `,
+          marquee: buildMarqueeText("rnokpp"),
           fio: profile.fio,
           type: "rnokpp"
         }
@@ -1127,7 +1023,7 @@
               <div class="meta-label">Дата народження:</div>
               <div class="meta-val">${profile.birthday}</div>
             </div>
-            <div class="marquee-bar"><div class="marquee-inner">${doc.marquee.repeat(3)}</div></div>
+            <div class="marquee-bar"><div class="marquee-inner" id="marquee-${doc.id}">${doc.marquee.repeat(3)}</div></div>
             <div class="fio-row" style="align-items:center;">
               <div class="rnokpp-num-row" style="margin-top:0;" onclick="event.stopPropagation(); copyText('${doc.number}')">
                 <span class="rnokpp-num">${doc.number}</span>
@@ -1161,7 +1057,7 @@
                 ` : ""}
               </div>
             </div>
-            <div class="marquee-bar"><div class="marquee-inner">${doc.marquee.repeat(3)}</div></div>
+            <div class="marquee-bar"><div class="marquee-inner" id="marquee-${doc.id}">${doc.marquee.repeat(3)}</div></div>
             <div class="fio-row">
               <div class="fio-name">${doc.fio}</div>
               <button class="more-btn" onclick="event.stopPropagation(); openDocDetails('${doc.id}')">•••</button>
@@ -1226,76 +1122,113 @@
           <div style="font-size:15px;font-weight:600;margin-bottom:10px;">${doc.number}</div>
           <div style="font-size:12px;color:#52606d;">РНОКПП</div>
           <div style="font-size:15px;font-weight:600;margin-bottom:10px;">${profile.rnokpp}</div>
-          <div style="font-size:12px;color:#52606d;">УНЗР</div>
-          <div style="font-size:15px;font-weight:600;margin-bottom:10px;">${profile.record}</div>
-          <div style="font-size:12px;color:#52606d;">Орган, що видав</div>
-          <div style="font-size:15px;font-weight:600;margin-bottom:10px;">${profile.organ}</div>
-          <div style="font-size:12px;color:#52606d;">Дійсний до</div>
-          <div style="font-size:15px;font-weight:600;margin-bottom:10px;">${profile.end}</div>
           <div style="font-size:12px;color:#52606d;">Місце реєстрації</div>
           <div style="font-size:14px;font-weight:600;">${profile.regPlace}</div>
         </div>
-        <button class="btn-primary" onclick="openEditor()">Редагувати дані</button>
         <button class="btn-secondary" onclick="hideSheet()">Закрити</button>
       `;
       document.getElementById("sheet").style.display = "flex";
     }
 
+    let sigCtx = null;
+    let sigDrawing = false;
+    let sigDirty = false;
+
     function openEditor() {
       const body = document.getElementById("sheet-body");
       body.innerHTML = `
-        <h3 style="font-size:20px;font-weight:600;margin-bottom:14px;">Дані документів</h3>
+        <h3 style="font-size:20px;font-weight:600;margin-bottom:14px;">Редагування даних</h3>
         <div class="form-group">
-          <label>ПІБ (укр, через пробіл)</label>
+          <label>ФІО (через пробел)</label>
           <input id="ed-fio" value="${profile.fio.replace(/\n/g, " ")}" />
         </div>
         <div class="form-group">
-          <label>Прізвище та ім'я латиницею</label>
-          <input id="ed-translit" value="${profile.translit.replace(/\n/g, " ")}" />
-        </div>
-        <div class="form-group">
-          <label>Дата народження</label>
-          <input id="ed-bday" value="${profile.birthday}" />
-        </div>
-        <div class="form-group">
-          <label>Номер ID-картки</label>
-          <input id="ed-pass" value="${profile.passportNumber}" />
-        </div>
-        <div class="form-group">
-          <label>РНОКПП (ІПН)</label>
+          <label>РНОКПП</label>
           <input id="ed-rnokpp" value="${profile.rnokpp}" />
         </div>
         <div class="form-group">
-          <label>Номер закордонного паспорта</label>
-          <input id="ed-inter" value="${profile.internationalNumber}" />
+          <label>Номер</label>
+          <input id="ed-pass" value="${profile.passportNumber}" />
         </div>
         <div class="form-group">
-          <label>УНЗР</label>
-          <input id="ed-rec" value="${profile.record}" />
+          <label>Дата рождения</label>
+          <input id="ed-bday" value="${profile.birthday}" />
         </div>
         <div class="form-group">
-          <label>Орган видачі / Дата закінчення</label>
-          <div style="display:flex;gap:8px;">
-            <input id="ed-organ" value="${profile.organ}" />
-            <input id="ed-end" value="${profile.end}" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Адреса реєстрації</label>
-          <input id="ed-reg" value="${profile.regPlace}" />
-        </div>
-        <div class="form-group">
-          <label>Фото на документ</label>
+          <label>Изображение (фото)</label>
           <input type="file" id="ed-photo" accept="image/*" />
         </div>
         <div class="form-group">
-          <label>Підпис (PNG/JPG)</label>
-          <input type="file" id="ed-sign" accept="image/*" />
+          <label>Подпись (нарисуй пальцем или мышкой в окошке)</label>
+          <canvas id="sig-canvas"></canvas>
+          <button type="button" class="btn-small" onclick="clearSignatureCanvas()">Очистить подпись</button>
         </div>
-        <button class="btn-primary" onclick="applyEditor()">Зберегти</button>
-        <button class="btn-secondary" onclick="hideSheet()">Скасувати</button>
+        <button class="btn-primary" onclick="applyEditor()">Сохранить</button>
+        <button class="btn-secondary" onclick="hideSheet()">Отмена</button>
       `;
       document.getElementById("sheet").style.display = "flex";
+      initSignatureCanvas();
+    }
+
+    function initSignatureCanvas() {
+      const canvas = document.getElementById("sig-canvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(260, Math.floor(rect.width || 320));
+      canvas.height = 130;
+      sigCtx = canvas.getContext("2d");
+      sigCtx.clearRect(0, 0, canvas.width, canvas.height);
+      sigCtx.strokeStyle = "#000000";
+      sigCtx.lineWidth = 3;
+      sigCtx.lineCap = "round";
+      sigCtx.lineJoin = "round";
+      sigDirty = false;
+
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const pt = e.touches && e.touches[0] ? e.touches[0] : e;
+        return {
+          x: (pt.clientX - r.left) * (canvas.width / r.width),
+          y: (pt.clientY - r.top) * (canvas.height / r.height)
+        };
+      };
+
+      const start = (e) => {
+        e.preventDefault();
+        sigDrawing = true;
+        sigDirty = true;
+        const p = getPos(e);
+        sigCtx.beginPath();
+        sigCtx.moveTo(p.x, p.y);
+      };
+
+      const move = (e) => {
+        if (!sigDrawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        sigCtx.lineTo(p.x, p.y);
+        sigCtx.stroke();
+      };
+
+      const end = () => {
+        if (!sigDrawing) return;
+        sigDrawing = false;
+        sigCtx.closePath();
+      };
+
+      canvas.addEventListener("pointerdown", start);
+      canvas.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", end);
+      canvas.addEventListener("touchstart", start, { passive: false });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      window.addEventListener("touchend", end);
+    }
+
+    function clearSignatureCanvas() {
+      const canvas = document.getElementById("sig-canvas");
+      if (!canvas || !sigCtx) return;
+      sigCtx.clearRect(0, 0, canvas.width, canvas.height);
+      sigDirty = false;
     }
 
     function readFileDataUrl(file) {
@@ -1309,33 +1242,24 @@
 
     async function applyEditor() {
       const fioRaw = document.getElementById("ed-fio").value.trim().toUpperCase();
-      const trRaw = document.getElementById("ed-translit").value.trim().toUpperCase();
       const photoFile = document.getElementById("ed-photo").files[0];
-      const signFile = document.getElementById("ed-sign").files[0];
+      const newPhoto = await readFileDataUrl(photoFile);
 
-      const [newPhoto, newSign] = await Promise.all([
-        readFileDataUrl(photoFile),
-        readFileDataUrl(signFile)
-      ]);
+      const canvas = document.getElementById("sig-canvas");
+      const drawnSign = sigDirty && canvas ? canvas.toDataURL("image/png") : null;
 
       saveProfile({
         ...profile,
-        fio: fioRaw.split(/\s+/).slice(0, 3).join("\n") || profile.fio,
-        translit: trRaw.split(/\s+/).slice(0, 2).join("\n") || profile.translit,
-        birthday: document.getElementById("ed-bday").value.trim(),
-        passportNumber: document.getElementById("ed-pass").value.trim(),
-        rnokpp: document.getElementById("ed-rnokpp").value.trim(),
-        internationalNumber: document.getElementById("ed-inter").value.trim(),
-        record: document.getElementById("ed-rec").value.trim(),
-        organ: document.getElementById("ed-organ").value.trim(),
-        end: document.getElementById("ed-end").value.trim(),
-        regPlace: document.getElementById("ed-reg").value.trim(),
+        fio: fioRaw.split(/\s+/).filter(Boolean).slice(0, 3).join("\n") || profile.fio,
+        rnokpp: document.getElementById("ed-rnokpp").value.trim() || profile.rnokpp,
+        passportNumber: document.getElementById("ed-pass").value.trim() || profile.passportNumber,
+        birthday: document.getElementById("ed-bday").value.trim() || profile.birthday,
         photo: newPhoto || profile.photo,
-        sign: newSign || profile.sign
+        sign: drawnSign || profile.sign
       });
 
       hideSheet();
-      showToast("Збережено");
+      showToast("Сохранено");
     }
 
     function toggleLang() {
@@ -1346,7 +1270,7 @@
       localStorage.removeItem("diia_custom_profile_v1");
       profile = { ...DEFAULT_PROFILE };
       renderAll();
-      showToast("Дані скинуто");
+      showToast("Данные сброшены");
     }
 
     function closeSheet(e) {
@@ -1403,10 +1327,10 @@
           }
         }
       });
+      updateAllMarquees();
     }, 1000);
 
     window.addEventListener("resize", updateScale);
-    setupPwa();
     updateScale();
     renderAll();
   </script>
